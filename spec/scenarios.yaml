@@ -1,0 +1,78 @@
+# =====================================================================
+# Scenario specification v1 (DRAFT for supervisor approval - milestone M1)
+# H2-NG releases from urban distribution pipelines - HyRAM+ 6.1
+# Every variable: unit, baseline, levels, justification, source, status.
+# status: "proposed" until both supervisors approve; then "approved".
+# =====================================================================
+version: 1.0-draft
+date: 2026-10-27
+author: César Augusto Caviedes Ramos
+
+fixed:
+  nozzle:      {value: yuce,   note: "Yuceil/Otugen notional nozzle (as in Phase 1)"}
+  rel_humid:   {value: 0.89,   unit: "-",  note: "HyRAM+ default; used in Phase 1"}
+  bst_mach:    {value: 0.35,   unit: "-",  note: "BST flame speed, Phase 1 (correction #1: not 'Mach 35')"}
+  amb_pres_pa: {value: 101325, unit: Pa}
+  receptors:
+    note: "ONE receptor set for all hazards (correction #2)"
+    y_m: 1.5
+    x_m: [5, 10, 20, 30, 50, 100]
+    z_m: 0
+
+variables:
+  x_h2:
+    unit: mol fraction
+    baseline: 0.10
+    levels: [0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.50, 1.0]
+    justification: "Canadian blending targets up to 20 %; 30-100 % brackets the trend"
+    source: "Phase 1; Joshi et al. 2025"
+    status: proposed
+  rel_pres_pa:
+    unit: Pa (absolute)
+    baseline: 1.0e6
+    levels: [4.0e5, 7.0e5, 1.0e6, 1.2e6]
+    justification: "Urban distribution / regulator outlet range"
+    source: "CSA Z662; utility data (to confirm)"
+    status: proposed
+  leak_diam_m:
+    unit: m
+    baseline: 0.020
+    levels: [0.001, 0.005, 0.010, 0.020, 0.0525]
+    justification: "HyRAM+ leak-size classes; 52.5 mm = full bore of 2-in pipe"
+    source: "HyRAM+ Technical Reference Manual v6.0"
+    status: proposed
+  rel_angle_deg:
+    unit: deg
+    baseline: 0
+    levels: [0, 45, 90]
+    justification: "0 = horizontal, 90 = vertical upward"
+    source: "-"
+    status: proposed
+  amb_temp_k:
+    unit: K
+    baseline: 288.15
+    levels: [243.15, 258.15, 273.15, 288.15, 303.15]
+    justification: "Quebec/Alberta climate range -30 to +30 degC"
+    source: "Environment Canada climate normals (to cite)"
+    status: proposed
+  rel_temp_k:
+    unit: K
+    baseline: 288
+    levels: [278, 283, 288, 293]
+    justification: "Buried pipe gas temperature"
+    source: "Phase 1 (288 K)"
+    status: proposed
+  dis_coeff:
+    unit: "-"
+    baseline: 1.0
+    levels: [0.6, 0.8, 1.0]
+    justification: "1.0 conservative; 0.6 sharp-edged orifice"
+    source: "HyRAM+ TRM"
+    status: proposed
+
+not_modelled:
+  - "Wind speed and atmospheric stability: HyRAM+ physics models include neither (stated as limitation)"
+
+designs:
+  oat:          {description: "one-at-a-time around baseline"}
+  phase1_grid:  {description: "4 fuels x 2 seasons, Phase 1 inputs"}

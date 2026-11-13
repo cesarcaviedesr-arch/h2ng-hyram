@@ -1,0 +1,9 @@
+# Pinned: newer SciPy breaks the HyRAM+ 6.1 ODE solver
+hyram==6.1
+scipy<1.15
+numpy<2.3
+pandas
+pyyaml
+matplotlib
+pytest
+pyarrow            # Parquet output (optional; CSV is always written)

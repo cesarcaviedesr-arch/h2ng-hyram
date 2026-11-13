@@ -1,0 +1,19 @@
+{
+  "batch": "2026-10-27_1834_oat+fact",
+  "n_scenarios": 54,
+  "n_ok": 50,
+  "n_partial": 4,
+  "n_error": 0,
+  "wall_time_s": 269.8,
+  "sum_runtime_s": 539.2,
+  "workers": 2,
+  "spec_version": "1.0-draft",
+  "environment": {
+    "python": "3.13.18",
+    "hyram": "6.1",
+    "scipy": "1.14.1",
+    "coolprop": "8.0.0",
+    "numpy": "2.2.6",
+    "machine": "Linux-6.18.44-fc-v180-x86_64-with-glibc2.39"
+  }
+}
