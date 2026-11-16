@@ -27,3 +27,8 @@
 | D22 | 2026-11-16 | Naming: Joshi B1 = 20 % H2, B2 = 40 % H2; Phase 1 (Laura) B1 = 10 %, B2 = 20 %. Reports always state the % H2 | Avoid confusion when comparing |
 | D23 | 2026-11-16 | Proposed spec v1.1 (pressure 1.4–10 bar, Joshi leak sizes, Canadian NG composition, 40 % H2) written as comments in `spec/scenarios.yaml`; inactive until M1 approval | Joshi reports 5.5 bar network / 1.4 bar station; Phase 1 used 10 bar |
 | D24 | 2026-11-16 | Second verification layer started: `scripts/validation_guo.py`, case M-8 (Lowesmith & Hankinson 2012) of Guo et al. (2023). HyRAM+ 6.1 mass flow within −8 % to +2 % of measurements with Cd = 0.85, +8 % to +20 % with Cd = 1. Gas temperature and Cd must be taken from the original paper | Guo used HyRAM+ 4.1 and does not list T or Cd for M-8 |
+
+## D25 — Base metodológica de SO3/SO4 (Ehrhart et al. 2025; Schroeder & Brooks 2024)
+- Manual v6.0 (SAND2025-04942): FAR/AIR = Ec. 36–37 (confirma D18); frecuencias lognormales, se usa la mediana e^μ; mezclas usan los conteos de componentes de H₂ gaseoso; UQ (§2.6) solo existe en la versión Python: frecuencias de fuga, probabilidades del dispensador y ubicación de ocupantes.
+- SAND2024-09878: muestreo hipercubo latino (scipy LatinHypercube), 1000 muestras; PLL de 1e-4 a 1e-12; la ubicación de ocupantes es el factor más influyente (coincide con nuestro estudio de 100 semillas).
+- Plan SO4 (sem. 10–11): LHS sobre 2–3 parámetros + ubicación; sensibilidad por regresión lineal sobre datos log-estandarizados + gráficos de dispersión; revisar convergencia. Lazo simple primero; doble lazo (aleatorio × epistémico) solo si el presupuesto de cómputo alcanza.
