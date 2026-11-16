@@ -70,7 +70,7 @@ B1,winter,impulse,"(10, 2, 0)",kPa*s,0.01238,0.012379509105288768,-0.0,Match
 B1,winter,impulse,"(30, 2, 2)",kPa*s,0.003438,0.003437618576601026,-0.01,Match
 B1,winter,impulse,"(50, 2, 5)",kPa*s,0.002663,0.002662992070247956,-0.0,Match
 B1,winter,flammable_mass,-,kg,,0.0433684024009538,,No GUI value
-B1,winter,lfl_streamline,-,m,,5.48549083866197,,No GUI value
+B1,winter,lfl_streamline,-,m,5.49,5.48549083866197,-0.08,Match
 B2,summer,heat_flux,"(5, 2, 0)",kW/m2,38.04,38.039091284677674,-0.0,Match
 B2,summer,heat_flux,"(10, 2, 0)",kW/m2,130.0,129.99346253678686,-0.01,Match
 B2,summer,heat_flux,"(20, 2, 0)",kW/m2,1.581,1.5811481201706674,0.01,Match
@@ -106,7 +106,7 @@ B2,winter,impulse,"(10, 2, 0)",kPa*s,0.01288,0.012876073285226603,-0.03,Match
 B2,winter,impulse,"(30, 2, 2)",kPa*s,0.003572,0.003571605734094292,-0.01,Match
 B2,winter,impulse,"(50, 2, 5)",kPa*s,0.002729,0.0027288486009906143,-0.01,Match
 B2,winter,flammable_mass,-,kg,,0.045620500592209824,,No GUI value
-B2,winter,lfl_streamline,-,m,,5.805399326113698,,No GUI value
+B2,winter,lfl_streamline,-,m,5.81,5.805399326113698,-0.08,Match
 H2,summer,heat_flux,"(5, 2, 0)",kW/m2,23.81,23.81013276549818,0.0,Match
 H2,summer,heat_flux,"(10, 2, 0)",kW/m2,6.609,6.609436432705625,0.01,Match
 H2,summer,heat_flux,"(20, 2, 0)",kW/m2,0.535,0.5350181142702052,0.0,Match
@@ -142,4 +142,4 @@ H2,winter,impulse,"(10, 2, 0)",kPa*s,0.02045,0.020447024352871532,-0.01,Match
 H2,winter,impulse,"(30, 2, 2)",kPa*s,0.006243,0.006242620718487184,-0.01,Match
 H2,winter,impulse,"(50, 2, 5)",kPa*s,0.003639,0.0036394787530887396,0.01,Match
 H2,winter,flammable_mass,-,kg,0.047,0.04701782357541517,0.04,Match
-H2,winter,lfl_streamline,-,m,,14.825755387905069,,No GUI value
+H2,winter,lfl_streamline,-,m,14.83,14.825755387905069,-0.03,Match
