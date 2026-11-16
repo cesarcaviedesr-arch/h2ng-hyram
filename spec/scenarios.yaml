@@ -76,3 +76,21 @@ not_modelled:
 designs:
   oat:          {description: "one-at-a-time around baseline"}
   phase1_grid:  {description: "4 fuels x 2 seasons, Phase 1 inputs"}
+
+# =====================================================================
+# PROPOSED v1.1 (16 Nov 2026) - from Joshi et al. (2025) and Guo et al. (2023).
+# Not active until both supervisors approve (milestone M1).
+# ---------------------------------------------------------------------
+# rel_pres_pa: Joshi: distribution pipe operates at 5.5 bar and the regulator
+#   station delivers 1.4 bar (CSA Z662 limit for commercial / multi-family);
+#   Phase 1 used 10 bar (1 MPa abs). Proposed levels (gauge -> abs to confirm):
+#   [1.4e5, 3.0e5, 5.5e5, 1.0e6] + 101325
+# leak_diam_m: Joshi fractional areas 1 %, 10 %, 100 % -> 6.03, 19.06, 54.8 mm
+#   (2-in distribution pipe) and 2.54, 8.03, 25.4 mm (1-in station service line).
+#   Proposed levels: [0.001, 0.0025, 0.006, 0.019, 0.0254, 0.0508]
+# fuel_basis: Canadian NG = 77.1 % CH4, 6.6 % C2H6, 3.1 % C3H8, 3.2 % N2,
+#   10 % other (Joshi). HyRAM+ 6.1 accepts CH4/C2H6/C3H8/N2 mixtures; NG as
+#   pure CH4 (Phase 1) vs this composition gives LFL reach 5.82 vs 6.14 m (+5.5 %).
+#   Proposed: add as a sensitivity variable.
+# x_h2: Joshi studied 20 %, 40 % and 100 %; add 0.40 to the levels.
+# =====================================================================

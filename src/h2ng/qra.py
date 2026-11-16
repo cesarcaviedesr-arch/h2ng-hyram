@@ -54,15 +54,19 @@ def occupants(seed: int = LAURA_SEED, groups=OCCUPANT_GROUPS):
 def run_qra(fuel, amb_temp_k: float, freq_species: str | None = None,
             seed: int = LAURA_SEED, **overrides) -> dict:
     """One QRA. fuel: 'h2', 'ch4' or {'H2': x, 'CH4': 1-x}.
-    freq_species: which HyRAM+ default leak frequencies to use ('h2' or 'ch4');
+    freq_species: which HyRAM+ default leak frequencies to use ('h2' or 'ch4'), or
+    'joshi' = CH4 values for NG and blends, H2 values for pure H2 (Joshi et al. 2025);
     default = the fuel itself for pure fuels (what the GUI does)."""
     import hyram.qra.analysis as qa
     import hyram.qra.component as comp
     import hyram.qra.component_failure as cf
 
+    if freq_species == "joshi":
+        # Joshi et al. (2025): CH4 frequencies for NG and blends, H2 frequencies for pure H2
+        freq_species = "h2" if (isinstance(fuel, str) and fuel.lower() in ("h2", "hydrogen")) else "ch4"
     if freq_species is None:
         if not isinstance(fuel, str):
-            raise ValueError("blends need freq_species='h2' or 'ch4'")
+            raise ValueError("blends need freq_species='h2', 'ch4' or 'joshi'")
         freq_species = fuel
     cs = comp.create_component_set(list(COMPONENTS), list(COMPONENTS.values()), species=freq_species)
     locs, hours = occupants(seed)
