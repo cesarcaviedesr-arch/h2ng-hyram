@@ -38,3 +38,10 @@
 - `src/h2ng/sensitivity.py`: % de cambio, índice normalizado S = (ΔY/Y0)/(ΔX/X0) (NaN si X0 = 0, p. ej. ángulo 0°) y ranking por |% de cambio| máximo. `tests/test_sensitivity.py` (4 pruebas con respuesta conocida).
 - Resultado preliminar (rangos v1.0-draft, sin aprobar): AIR — ángulo −100/−96 %, presión −71/+51 %, Cd −43/−23 %, T ambiente −5/+18 %, % H₂ −7/+3 %, T gas −1/+2 %. El ángulo pesa porque los ocupantes están a nivel del suelo (y = 0): un chorro vertical se aleja de ellos. Pregunta abierta para los asesores.
 - `scripts/regenerate_all.py`: un solo comando regenera todo (criterio de M2).
+
+## D27 — Rangos aprobados: especificación v1.1 (hito M1, 18 nov 2026)
+- Los asesores delegaron la elección de rangos al estudiante. Criterio: conservar el caso base de la Fase 1 (10 % H₂, 20 mm, 10 bar abs) para mantener la verificación, y ampliar con los valores canadienses de Joshi et al. (2025).
+- Presión (abs): 2.41, 4.0, 6.51, 10, 12 bar (1.4 y 5.5 barg de Joshi/CSA Z662 + 1 atm). Fugas: 1, 2.5, 6, 10, 19, 20, 25.4, 50.8 mm (áreas 1/10/100 % de Joshi; 50.8 mm = diámetro completo del tubo de 2 in). x_h2: 0–0.20 (P1), 0.30, 0.40 (Joshi B2), 1.0; se quita 0.50 (la llama no converge, D13). Cd: 0.6, 0.8, 0.85 (mejor ajuste Guo/M-8, D24), 1.0.
+- Composición canadiense de GN: verificación aparte (+5.5 % en LFL, D24), no variable OAT.
+- Corridas: runs/2026-11-18_*_oat+fact (80 escenarios, 80 ok) y runs/2026-11-18_2001_qra_oat (21 QRA, 21 ok).
+- Hallazgo: con 5.5 barg (red real) el AIR es 7.0e-8, 39 % menor que con 10 bar (1.14e-7); con 1.4 barg (estación) 9.0e-9 (−92 %). Pregunta para los asesores: ¿10 bar como caso base conservador o 5.5 barg como caso realista?

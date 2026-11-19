@@ -1,11 +1,12 @@
 # =====================================================================
-# Scenario specification v1 (DRAFT for supervisor approval - milestone M1)
+# Scenario specification v1.1 (APPROVED - milestone M1, 18 Nov 2026)
 # H2-NG releases from urban distribution pipelines - HyRAM+ 6.1
 # Every variable: unit, baseline, levels, justification, source, status.
 # status: "proposed" until both supervisors approve; then "approved".
 # =====================================================================
-version: 1.0-draft
-date: 2026-10-27
+version: 1.1
+date: 2026-11-18
+approval: "Supervisors (18 Nov 2026) delegated the choice of ranges to the student; v1.1 = v1.0 + Joshi et al. (2025) Canadian values (DECISIONS D27)"
 author: César Augusto Caviedes Ramos
 
 fixed:
@@ -23,52 +24,52 @@ variables:
   x_h2:
     unit: mol fraction
     baseline: 0.10
-    levels: [0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.50, 1.0]
-    justification: "Canadian blending targets up to 20 %; 30-100 % brackets the trend"
+    levels: [0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 1.0]
+    justification: "P1 scope 0-20 %; 30-40 % (Joshi B2) and 100 % bracket the trend; 50 % dropped (jet flame fails, D13)"
     source: "Phase 1; Joshi et al. 2025"
-    status: proposed
+    status: approved
   rel_pres_pa:
     unit: Pa (absolute)
     baseline: 1.0e6
-    levels: [4.0e5, 7.0e5, 1.0e6, 1.2e6]
-    justification: "Urban distribution / regulator outlet range"
-    source: "CSA Z662; utility data (to confirm)"
-    status: proposed
+    levels: [2.41325e5, 4.0e5, 6.51325e5, 1.0e6, 1.2e6]
+    justification: "Joshi/CSA Z662: 1.4 barg at the station and 5.5 barg in the network (gauge + 1 atm); 10 bar = Phase 1 baseline"
+    source: "Joshi et al. 2025; CSA Z662; Phase 1"
+    status: approved
   leak_diam_m:
     unit: m
     baseline: 0.020
-    levels: [0.001, 0.005, 0.010, 0.020, 0.0525]
-    justification: "HyRAM+ leak-size classes; 52.5 mm = full bore of 2-in pipe"
-    source: "HyRAM+ Technical Reference Manual v6.0"
-    status: proposed
+    levels: [0.001, 0.0025, 0.006, 0.010, 0.019, 0.020, 0.0254, 0.0508]
+    justification: "Joshi 1 % / 10 % / 100 % area of the 2-in line (6, 19 mm) and 1-in service line (2.5, 25.4 mm); 50.8 mm = full bore of the 2-in pipe; 20 mm = Phase 1"
+    source: "Joshi et al. 2025; HyRAM+ TRM v6.0; Phase 1"
+    status: approved
   rel_angle_deg:
     unit: deg
     baseline: 0
     levels: [0, 45, 90]
     justification: "0 = horizontal, 90 = vertical upward"
     source: "-"
-    status: proposed
+    status: approved
   amb_temp_k:
     unit: K
     baseline: 288.15
     levels: [243.15, 258.15, 273.15, 288.15, 303.15]
     justification: "Quebec/Alberta climate range -30 to +30 degC"
     source: "Environment Canada climate normals (to cite)"
-    status: proposed
+    status: approved
   rel_temp_k:
     unit: K
     baseline: 288
     levels: [278, 283, 288, 293]
     justification: "Buried pipe gas temperature"
     source: "Phase 1 (288 K)"
-    status: proposed
+    status: approved
   dis_coeff:
     unit: "-"
     baseline: 1.0
-    levels: [0.6, 0.8, 1.0]
-    justification: "1.0 conservative; 0.6 sharp-edged orifice"
-    source: "HyRAM+ TRM"
-    status: proposed
+    levels: [0.6, 0.8, 0.85, 1.0]
+    justification: "1.0 conservative (Phase 1); 0.85 best fit to Lowesmith & Hankinson M-8 (Guo 2023, D24); 0.6 sharp-edged orifice"
+    source: "HyRAM+ TRM; Guo et al. 2023"
+    status: approved
 
 not_modelled:
   - "Wind speed and atmospheric stability: HyRAM+ physics models include neither (stated as limitation)"
@@ -77,20 +78,5 @@ designs:
   oat:          {description: "one-at-a-time around baseline"}
   phase1_grid:  {description: "4 fuels x 2 seasons, Phase 1 inputs"}
 
-# =====================================================================
-# PROPOSED v1.1 (16 Nov 2026) - from Joshi et al. (2025) and Guo et al. (2023).
-# Not active until both supervisors approve (milestone M1).
-# ---------------------------------------------------------------------
-# rel_pres_pa: Joshi: distribution pipe operates at 5.5 bar and the regulator
-#   station delivers 1.4 bar (CSA Z662 limit for commercial / multi-family);
-#   Phase 1 used 10 bar (1 MPa abs). Proposed levels (gauge -> abs to confirm):
-#   [1.4e5, 3.0e5, 5.5e5, 1.0e6] + 101325
-# leak_diam_m: Joshi fractional areas 1 %, 10 %, 100 % -> 6.03, 19.06, 54.8 mm
-#   (2-in distribution pipe) and 2.54, 8.03, 25.4 mm (1-in station service line).
-#   Proposed levels: [0.001, 0.0025, 0.006, 0.019, 0.0254, 0.0508]
-# fuel_basis: Canadian NG = 77.1 % CH4, 6.6 % C2H6, 3.1 % C3H8, 3.2 % N2,
-#   10 % other (Joshi). HyRAM+ 6.1 accepts CH4/C2H6/C3H8/N2 mixtures; NG as
-#   pure CH4 (Phase 1) vs this composition gives LFL reach 5.82 vs 6.14 m (+5.5 %).
-#   Proposed: add as a sensitivity variable.
-# x_h2: Joshi studied 20 %, 40 % and 100 %; add 0.40 to the levels.
-# =====================================================================
+# v1.1 approved 18 Nov 2026 - see DECISIONS D27. Canadian NG composition kept as a
+# separate check (LFL reach +5.5 % vs pure CH4, D24), not an OAT variable.

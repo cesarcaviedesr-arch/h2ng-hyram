@@ -1,0 +1,22 @@
+{
+  "batch": "2026-11-18_2001_qra_oat",
+  "n_scenarios": 21,
+  "n_ok": 21,
+  "n_partial": 0,
+  "n_error": 0,
+  "sum_runtime_s": 948.7,
+  "parquet": false,
+  "wall_time_s": 480.1,
+  "workers": 2,
+  "spec_version": 1.1,
+  "freq_policy": "joshi",
+  "seed": 4416226,
+  "environment": {
+    "python": "3.13.18",
+    "hyram": "6.1",
+    "scipy": "1.14.1",
+    "coolprop": "8.0.0",
+    "numpy": "2.2.6",
+    "machine": "Linux-6.18.44-fc-v653-x86_64-with-glibc2.39"
+  }
+}
