@@ -29,6 +29,9 @@ venv/bin/pip install -r requirements.txt
 | 4 | `python scripts/qra_check.py` | `results/qra/qra_4fuels.csv` – PLL/FAR/AIR for CH4, B1, B2, H2 × summer/winter, one component set |
 | 3 | `python scripts/run_batch.py --workers 4` | `runs/<date>_oat+fact/` – scenarios.csv, results.csv (+ .parquet), run_log.json |
 | 3 | `python scripts/make_figures.py` | `figures/*.png` for the weekly meeting |
+| 6 | `python scripts/qra_oat.py --workers 4` | `runs/<date>_qra_oat/` – AIR one-at-a-time sweep (19 QRAs, Joshi frequencies) |
+| 6 | `python scripts/sensitivity_report.py` | `results/sensitivity/ranking.csv`, `figures/w6/tornado4_*.png` – ranking incl. AIR |
+| all | `python scripts/regenerate_all.py --workers 4` | **one command**: tests → physics batch → QRA → AIR sweep → ranking (M2 criterion) |
 
 ### Usage example (Python)
 ```python

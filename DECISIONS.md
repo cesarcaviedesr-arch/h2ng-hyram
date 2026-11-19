@@ -32,3 +32,9 @@
 - Manual v6.0 (SAND2025-04942): FAR/AIR = Ec. 36–37 (confirma D18); frecuencias lognormales, se usa la mediana e^μ; mezclas usan los conteos de componentes de H₂ gaseoso; UQ (§2.6) solo existe en la versión Python: frecuencias de fuga, probabilidades del dispensador y ubicación de ocupantes.
 - SAND2024-09878: muestreo hipercubo latino (scipy LatinHypercube), 1000 muestras; PLL de 1e-4 a 1e-12; la ubicación de ocupantes es el factor más influyente (coincide con nuestro estudio de 100 semillas).
 - Plan SO4 (sem. 10–11): LHS sobre 2–3 parámetros + ubicación; sensibilidad por regresión lineal sobre datos log-estandarizados + gráficos de dispersión; revisar convergencia. Lazo simple primero; doble lazo (aleatorio × epistémico) solo si el presupuesto de cómputo alcanza.
+
+## D26 — Semana 6 (SO3): sensibilidad del riesgo (AIR) por un-parámetro-a-la-vez
+- `scripts/qra_oat.py`: 19 QRA completos (configuración de Laura, semilla 4416226, política de frecuencias "joshi"), x_h2 ≤ 0.20 (P1). El diámetro de fuga no se barre: el QRA usa las 5 clases de tamaño de HyRAM+ (0.01–100 % del área del tubo).
+- `src/h2ng/sensitivity.py`: % de cambio, índice normalizado S = (ΔY/Y0)/(ΔX/X0) (NaN si X0 = 0, p. ej. ángulo 0°) y ranking por |% de cambio| máximo. `tests/test_sensitivity.py` (4 pruebas con respuesta conocida).
+- Resultado preliminar (rangos v1.0-draft, sin aprobar): AIR — ángulo −100/−96 %, presión −71/+51 %, Cd −43/−23 %, T ambiente −5/+18 %, % H₂ −7/+3 %, T gas −1/+2 %. El ángulo pesa porque los ocupantes están a nivel del suelo (y = 0): un chorro vertical se aleja de ellos. Pregunta abierta para los asesores.
+- `scripts/regenerate_all.py`: un solo comando regenera todo (criterio de M2).
