@@ -31,6 +31,9 @@ venv/bin/pip install -r requirements.txt
 | 3 | `python scripts/make_figures.py` | `figures/*.png` for the weekly meeting |
 | 6 | `python scripts/qra_oat.py --workers 4` | `runs/<date>_qra_oat/` – AIR one-at-a-time sweep (19 QRAs, Joshi frequencies) |
 | 6 | `python scripts/sensitivity_report.py` | `results/sensitivity/ranking.csv`, `figures/w6/tornado4_*.png` – ranking incl. AIR |
+| 8 | `python scripts/validation_lh2012.py` | `figures/validation/parity_lh2012_{A,B}.png` – HyRAM+ 6.1 vs 6 Lowesmith & Hankinson (2012) jet fires (NG and 24 % H₂) |
+| 8 | `python scripts/factorial_w8.py --workers 4` | `runs/<date>_factorial_phys/`, `runs/<date>_factorial_qra/` – 3⁴ factorial designs (81 + 81 runs) |
+| 8 | `python scripts/factorial_report.py` | `results/factorial/shares.csv`, `figures/w8/*.png` – main effects and interactions |
 | all | `python scripts/regenerate_all.py --workers 4` | **one command**: tests → physics batch → QRA → AIR sweep → ranking (M2 criterion) |
 
 ### Usage example (Python)

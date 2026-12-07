@@ -1,0 +1,45 @@
+output,term,kind,ss,pct
+lfl_streamline_m,leak_diam_m,main,1536.736,85.795
+lfl_streamline_m,rel_pres_pa,main,159.966,8.931
+lfl_streamline_m,rel_angle_deg,main,0.005,0.0
+lfl_streamline_m,x_h2,main,5.666,0.316
+lfl_streamline_m,leak_diam_m x rel_pres_pa,2-way,85.389,4.767
+lfl_streamline_m,leak_diam_m x rel_angle_deg,2-way,0.006,0.0
+lfl_streamline_m,leak_diam_m x x_h2,2-way,2.999,0.167
+lfl_streamline_m,rel_pres_pa x rel_angle_deg,2-way,0.0,0.0
+lfl_streamline_m,rel_pres_pa x x_h2,2-way,0.266,0.015
+lfl_streamline_m,rel_angle_deg x x_h2,2-way,0.0,0.0
+lfl_streamline_m,higher order,rest,0.141,0.008
+dist_4.7kw_m,leak_diam_m,main,5354.981,66.298
+dist_4.7kw_m,rel_pres_pa,main,666.588,8.253
+dist_4.7kw_m,rel_angle_deg,main,936.846,11.599
+dist_4.7kw_m,x_h2,main,3.603,0.045
+dist_4.7kw_m,leak_diam_m x rel_pres_pa,2-way,349.785,4.331
+dist_4.7kw_m,leak_diam_m x rel_angle_deg,2-way,678.471,8.4
+dist_4.7kw_m,leak_diam_m x x_h2,2-way,1.472,0.018
+dist_4.7kw_m,rel_pres_pa x rel_angle_deg,2-way,62.784,0.777
+dist_4.7kw_m,rel_pres_pa x x_h2,2-way,0.338,0.004
+dist_4.7kw_m,rel_angle_deg x x_h2,2-way,0.399,0.005
+dist_4.7kw_m,higher order,rest,21.908,0.271
+overp_10m_kpa,leak_diam_m,main,1222.162,66.344
+overp_10m_kpa,rel_pres_pa,main,144.27,7.832
+overp_10m_kpa,rel_angle_deg,main,104.901,5.694
+overp_10m_kpa,x_h2,main,0.091,0.005
+overp_10m_kpa,leak_diam_m x rel_pres_pa,2-way,140.108,7.606
+overp_10m_kpa,leak_diam_m x rel_angle_deg,2-way,158.169,8.586
+overp_10m_kpa,leak_diam_m x x_h2,2-way,0.034,0.002
+overp_10m_kpa,rel_pres_pa x rel_angle_deg,2-way,28.335,1.538
+overp_10m_kpa,rel_pres_pa x x_h2,2-way,0.01,0.001
+overp_10m_kpa,rel_angle_deg x x_h2,2-way,0.21,0.011
+overp_10m_kpa,higher order,rest,43.87,2.381
+air,rel_pres_pa,main,0.0,14.557
+air,rel_angle_deg,main,0.0,51.074
+air,dis_coeff,main,0.0,1.96
+air,x_h2,main,0.0,0.048
+air,rel_pres_pa x rel_angle_deg,2-way,0.0,26.873
+air,rel_pres_pa x dis_coeff,2-way,0.0,0.74
+air,rel_pres_pa x x_h2,2-way,0.0,0.008
+air,rel_angle_deg x dis_coeff,2-way,0.0,3.397
+air,rel_angle_deg x x_h2,2-way,0.0,0.095
+air,dis_coeff x x_h2,2-way,0.0,0.008
+air,higher order,rest,0.0,1.24

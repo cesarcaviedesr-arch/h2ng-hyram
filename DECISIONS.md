@@ -45,3 +45,24 @@
 - Composición canadiense de GN: verificación aparte (+5.5 % en LFL, D24), no variable OAT.
 - Corridas: runs/2026-11-18_*_oat+fact (80 escenarios, 80 ok) y runs/2026-11-18_2001_qra_oat (21 QRA, 21 ok).
 - Hallazgo: con 5.5 barg (red real) el AIR es 7.0e-8, 39 % menor que con 10 bar (1.14e-7); con 1.4 barg (estación) 9.0e-9 (−92 %). Pregunta para los asesores: ¿10 bar como caso base conservador o 5.5 barg como caso realista?
+
+## D28 — Validación con los 6 ensayos de Lowesmith & Hankinson (2012) (SO1, 1 dic 2026)
+- `scripts/validation_lh2012.py`: ensayos 1–3 (GN) y 4–6 (GN + ~24 % H₂), orificios 20/35/50 mm, ~60 barg (Tabla 1, p. 110). Del artículo: Cd = 0.9 (p. 113), presión manométrica + 1.013 bar, composición del GN (93 % CH₄, 5 % C₂H₆, 0.3 % C₃H₈, 1.7 % N₂). Supuesto: T del gas 288 K (no publicada).
+- Boquilla ficticia `ewan` en los 6 ensayos: la `yuce` por defecto falla con la mezcla a 60 bar (error de entalpía de CoolProp).
+- Resultados: caudal GN +4…+13 %, mezcla +5…+24 % (ensayo 5: el propio experimento da 7.2 vs 8.4 kg/s); largo de llama −11…+29 %; fracción radiada +42…+68 % en ambos gases, también con el caudal medido (modo B) → viene de la correlación de X_rad de `_flame.py`. FAC2 = 1.00 en todas las salidas (métricas de Saturnino et al. 2027).
+
+## D29 — Semana 8 (SO3, paso 3): diseño factorial reducido para interacciones
+- `scripts/factorial_w8.py`: dos diseños 3⁴ completos (81 + 81 corridas), niveles mín./medio/máx. de la spec v1.1, H₂ 0–0.20 (P1).
+  - Física: fuga (6, 20, 50.8 mm) × presión (2.41, 6.51, 10 bar abs) × ángulo (0, 45, 90°) × H₂ (0, 10, 20 %).
+  - QRA (configuración de Laura, frecuencias "joshi"): presión × ángulo × Cd (0.6, 0.85, 1.0) × H₂.
+- `src/h2ng/factorial.py`: descomposición de la suma de cuadrados (diseño balanceado) en efectos principales, interacciones de dos factores y orden superior; `tests/test_factorial.py` (3 pruebas con respuesta conocida).
+- `scripts/factorial_report.py`: % de la variación explicada (escala lineal) → `results/factorial/shares.csv` y `figures/w8/`.
+- Resultados: consecuencias → la fuga explica 66–86 %; interacciones fuga × presión y fuga × ángulo 4–9 %. AIR → ángulo 51 %, presión × ángulo 27 %, presión 15 %, Cd 2 %. El % de H₂ explica < 0.5 % y no interactúa con ningún factor: su efecto es pequeño en todas las condiciones.
+- Interpretación: la presión solo pesa en el riesgo cuando la fuga es horizontal (a nivel de las personas); con fuga vertical el AIR cae varios órdenes de magnitud para cualquier presión. Por eso el OAT (hecho a 0°) sobreestimaba el peso aislado de la presión y del Cd.
+- Verificación: corrida repetida en el computador del estudiante (Windows, 4 procesos; física 611 s, QRA ≈ 46 min) con diferencias máximas de 0.13 % frente a la corrida de prueba.
+
+## D30 — Decisiones de los asesores (reunión del 2 dic 2026)
+- Ubicación de las personas: parámetro FIJO, siempre con la semilla de la Fase 1 (4416226), para que los resultados sean reproducibles y comparables con la tesis de Laura. En el Monte Carlo (SO4) no se tratará como variable incierta.
+- Presión del caso base: la de la Fase 1, 10 bar abs (1 MPa). Las demás presiones de la spec v1.1 se mantienen solo como análisis de sensibilidad.
+- Alcance (propuesta del estudiante en la reunión, a confirmar por los asesores): cumplir SO1–SO4 hasta el Monte Carlo. Las mejoras a supuestos se hacen desde el script (probabilidades de ignición con `ign_probs`, frecuencias de fuga acotadas CH₄/H₂); la modificación de las ecuaciones de la librería de HyRAM+ (fracción radiada, viento, boquilla para mezclas) queda como recomendación para la Fase 3.
+

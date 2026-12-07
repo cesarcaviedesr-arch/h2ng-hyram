@@ -1,0 +1,42 @@
+{
+  "batch": "2026-12-06_1943_factorial_phys",
+  "n_scenarios": 81,
+  "n_ok": 81,
+  "n_partial": 0,
+  "n_error": 0,
+  "sum_runtime_s": 2371.0,
+  "parquet": true,
+  "wall_time_s": 610.6,
+  "workers": 4,
+  "spec_version": 1.1,
+  "levels": {
+    "leak_diam_m": [
+      0.006,
+      0.02,
+      0.0508
+    ],
+    "rel_pres_pa": [
+      241325.0,
+      651325.0,
+      1000000.0
+    ],
+    "rel_angle_deg": [
+      0,
+      45,
+      90
+    ],
+    "x_h2": [
+      0.0,
+      0.1,
+      0.2
+    ]
+  },
+  "environment": {
+    "python": "3.13.17",
+    "hyram": "6.1",
+    "scipy": "1.14.1",
+    "coolprop": "8.0.0",
+    "numpy": "2.2.6",
+    "machine": "Windows-11-10.0.26100-SP0"
+  }
+}
