@@ -1,0 +1,113 @@
+{
+  "database": "v1",
+  "frozen_on": "2026-12-09 13:50",
+  "spec_version": 1.1,
+  "physics": {
+    "rows": 167,
+    "sources": [
+      {
+        "batch": "2026-11-18_1955_oat+fact",
+        "rows": 80,
+        "ok": 80,
+        "invalid": 8,
+        "sha256_results_csv": "4017a86039f07e660353c6fc0fee3a00320bed27de8e6ed3f01dca4ecb24fbf7",
+        "environment": {
+          "python": "3.13.18",
+          "hyram": "6.1",
+          "scipy": "1.14.1",
+          "coolprop": "8.0.0",
+          "numpy": "2.2.6",
+          "machine": "Linux-6.18.44-fc-v653-x86_64-with-glibc2.39"
+        }
+      },
+      {
+        "batch": "2026-12-06_1943_factorial_phys",
+        "rows": 81,
+        "ok": 81,
+        "invalid": 0,
+        "sha256_results_csv": "044195bba3262b4d9c4506472d107c7c0cff26901d82f7e504d46bb3ca5f3988",
+        "environment": {
+          "python": "3.13.17",
+          "hyram": "6.1",
+          "scipy": "1.14.1",
+          "coolprop": "8.0.0",
+          "numpy": "2.2.6",
+          "machine": "Windows-11-10.0.26100-SP0"
+        }
+      },
+      {
+        "batch": "2026-12-09_1347_joshi_phys",
+        "rows": 6,
+        "ok": 6,
+        "invalid": 0,
+        "sha256_results_csv": "748a76ac278eced99fa747c26c55c728a86f667d2ba6f0b0eb98ba9bd9859b13",
+        "environment": {
+          "python": "3.13.17",
+          "hyram": "6.1",
+          "scipy": "1.14.1",
+          "coolprop": "8.1.0",
+          "numpy": "2.2.6",
+          "machine": "Windows-11-10.0.26100-SP0"
+        }
+      }
+    ],
+    "sha256": "2642225a2c8243cd6104827a328cd08ec3b4a251d6f3ea0cdb9f15cf93d158bc"
+  },
+  "qra": {
+    "rows": 108,
+    "sources": [
+      {
+        "batch": "2026-11-18_2001_qra_oat",
+        "rows": 21,
+        "ok": 21,
+        "invalid": 0,
+        "sha256_results_csv": "ea680c701efce28603718cd9c6b20c646e3ad9d332e43948657e09b7794227c8",
+        "environment": {
+          "python": "3.13.18",
+          "hyram": "6.1",
+          "scipy": "1.14.1",
+          "coolprop": "8.0.0",
+          "numpy": "2.2.6",
+          "machine": "Linux-6.18.44-fc-v653-x86_64-with-glibc2.39"
+        }
+      },
+      {
+        "batch": "2026-12-06_1954_factorial_qra",
+        "rows": 81,
+        "ok": 81,
+        "invalid": 0,
+        "sha256_results_csv": "b4189fd545cbab223b9b19a2c7a5b05a834b385567420a38b608d03316c15bbc",
+        "environment": {
+          "python": "3.13.17",
+          "hyram": "6.1",
+          "scipy": "1.14.1",
+          "coolprop": "8.0.0",
+          "numpy": "2.2.6",
+          "machine": "Windows-11-10.0.26100-SP0"
+        }
+      },
+      {
+        "batch": "2026-12-09_1347_joshi_qra",
+        "rows": 6,
+        "ok": 6,
+        "invalid": 0,
+        "sha256_results_csv": "32a89af3cb85b26dd00013501eaa59c34f6eaf277aaa524f96713343b46ff6fc",
+        "environment": {
+          "python": "3.13.17",
+          "hyram": "6.1",
+          "scipy": "1.14.1",
+          "coolprop": "8.1.0",
+          "numpy": "2.2.6",
+          "machine": "Windows-11-10.0.26100-SP0"
+        }
+      }
+    ],
+    "sha256": "f6a4b8c64a2654b94011d2db7ff555f1334bace9878d39fb35d66fb1db994e1d"
+  },
+  "excluded": {
+    "2026-10-27_1834_oat+fact": "draft spec v1.0 (4 partial runs at 50 % H2, D13)",
+    "2026-11-18_1933_qra_oat": "draft spec v1.0, superseded by 2026-11-18_2001",
+    "2026-12-09_1319_joshi_phys": "CoolProp 8.0.0 error at 40 % H2 (D31), rerun with 8.1.0",
+    "2026-12-09_1320_joshi_qra": "CoolProp 8.0.0 error at 40 % H2 (D31), rerun with 8.1.0"
+  }
+}

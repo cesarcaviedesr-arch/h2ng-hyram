@@ -66,3 +66,18 @@
 - Presión del caso base: la de la Fase 1, 10 bar abs (1 MPa). Las demás presiones de la spec v1.1 se mantienen solo como análisis de sensibilidad.
 - Alcance (propuesta del estudiante en la reunión, a confirmar por los asesores): cumplir SO1–SO4 hasta el Monte Carlo. Las mejoras a supuestos se hacen desde el script (probabilidades de ignición con `ign_probs`, frecuencias de fuga acotadas CH₄/H₂); la modificación de las ecuaciones de la librería de HyRAM+ (fracción radiada, viento, boquilla para mezclas) queda como recomendación para la Fase 3.
 
+
+## D31 — CoolProp 8.0.0 calcula mal la llama de mezclas con ≥ 35 % H₂ (9 dic 2026)
+- Hallazgo: en la comparación con Joshi, la fracción radiada a 40 % H₂ salió 0.039 en el computador del estudiante (CoolProp 8.0.0) y 0.133 en la prueba (CoolProp 8.1.0); a 5.5 barg el AIR resultó ≈ 1e-12 (no creíble).
+- Verificación: jet_flame_analysis con ambas versiones a 2.41, 6.51, 10 y 12 bar y x_h2 = 0.05–0.40 y 1.0. Resultados idénticos para 0–30 % H₂ y para H₂ puro; con 8.0.0, a 35 % la llama falla y a 40 % la fracción radiada es ≈ 3.4 veces menor. Ningún resultado de 0–20 % H₂ (alcance P1) está afectado.
+- Acción: venv actualizado a CoolProp 8.1.0 y fijado en requirements.txt; comparación con Joshi repetida (runs/*_joshi_* con 8.1.0). Las corridas 2026-12-09_1319/1320 quedan excluidas. En la base de datos v1, las filas con 35–99 % H₂ calculadas con 8.0.0 se marcan valid = False (8 filas de física de 2026-11-18_1955_oat+fact).
+
+## D32 — Comparación con Joshi et al. (2025), RESS 264, 111422 (9 dic 2026)
+- Joshi (U. de Alberta, también Sherwood Park): GN, B1 (20 % H₂) y B2 (40 % H₂) en red de PE de 2" a 5.5 barg; frecuencias de HyRAM+ 5.1.1 con los MISMOS valores de GN para las mezclas (misma política que este proyecto); consecuencias con PHAST/SAFETI 9.0 y CFD. Nota: el "22–46 %" del resumen es el aumento recomendado de las distancias de separación de la CSA Z662, no un % de H₂.
+- `scripts/joshi_compare.py`: GN, 20 % y 40 % H₂ a 10 bar abs (base) y 5.5 barg (Joshi); fuga de 20 mm para la física y QRA de Laura (semilla 4416226) → `results/joshi/comparison.csv`.
+- Distancia a LFL frente al GN: +11.4 % / +26.2 % (10 bar) y +11.5 % / +26.5 % (5.5 barg) vs Joshi +10 % / +25 % → coincidencia muy buena entre HyRAM+ y PHAST/CFD (validación cruzada).
+- Riesgo frente al GN: AIR +1.7 % / −8.3 % (10 bar) y +3.9 % / −11.6 % (5.5 barg) vs IR de Joshi +21.2 % / +54.3 % (zona comercial). Diferencia explicada por: (i) en HyRAM+ la radiación del chorro de fuego baja al agregar H₂ (distancia a 4.7 kW/m² 16.1 → 14.0 m a 10 bar) y domina el AIR de los ocupantes a nivel del suelo; (ii) Joshi usa nubes inflamables, alturas de nube y explosión con CFD cerca de edificios y riesgo individual en puntos fijos; (iii) AIR promedio de 582 ocupantes frente a IR por ubicación.
+
+## D33 — Hito M3: base de datos congelada v1 (9 dic 2026)
+- `scripts/freeze_database.py` une todas las corridas válidas de la spec v1.1 en `results/database_v1/physics.csv` y `qra.csv`, con la columna source_batch y la columna valid (D31), un `manifest.json` con huellas SHA-256 de cada archivo fuente y del resultado, y `DATA_DICTIONARY.md` (unidad y descripción de cada columna).
+- Excluidas: corridas con la spec v1.0-draft (2026-10-27_1834, 2026-11-18_1933) y las de Joshi hechas con CoolProp 8.0.0 (D31). Las carpetas runs/ no se modifican.

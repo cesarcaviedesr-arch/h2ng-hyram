@@ -1,0 +1,20 @@
+{
+  "batch": "2026-12-09_1319_joshi_phys",
+  "n_scenarios": 6,
+  "n_ok": 6,
+  "n_partial": 0,
+  "n_error": 0,
+  "sum_runtime_s": 150.3,
+  "parquet": true,
+  "wall_time_s": 79.4,
+  "workers": 2,
+  "spec_version": 1.1,
+  "environment": {
+    "python": "3.13.17",
+    "hyram": "6.1",
+    "scipy": "1.14.1",
+    "coolprop": "8.0.0",
+    "numpy": "2.2.6",
+    "machine": "Windows-11-10.0.26100-SP0"
+  }
+}

@@ -34,6 +34,8 @@ venv/bin/pip install -r requirements.txt
 | 8 | `python scripts/validation_lh2012.py` | `figures/validation/parity_lh2012_{A,B}.png` – HyRAM+ 6.1 vs 6 Lowesmith & Hankinson (2012) jet fires (NG and 24 % H₂) |
 | 8 | `python scripts/factorial_w8.py --workers 4` | `runs/<date>_factorial_phys/`, `runs/<date>_factorial_qra/` – 3⁴ factorial designs (81 + 81 runs) |
 | 8 | `python scripts/factorial_report.py` | `results/factorial/shares.csv`, `figures/w8/*.png` – main effects and interactions |
+| 9 | `python scripts/joshi_compare.py --workers 2` | `runs/<date>_joshi_{phys,qra}/`, `results/joshi/comparison.csv` – NG / 20 % / 40 % H₂ vs Joshi et al. (2025) |
+| 9 | `python scripts/freeze_database.py` | `results/database_v1/` – frozen database (physics.csv, qra.csv, manifest.json, DATA_DICTIONARY.md), milestone M3 |
 | all | `python scripts/regenerate_all.py --workers 4` | **one command**: tests → physics batch → QRA → AIR sweep → ranking (M2 criterion) |
 
 ### Usage example (Python)
